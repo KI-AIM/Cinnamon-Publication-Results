@@ -195,6 +195,7 @@ def save_figure(fig, output_path: Path, max_width: Optional[int] = None) -> None
         width_inches = bbox.width + 2 * PAD_INCHES
         dpi = min(dpi, math.floor(max_width / width_inches * 100) / 100)
     fig.savefig(output_path, dpi=dpi, bbox_inches="tight", pad_inches=PAD_INCHES)
+    fig.savefig(output_path.with_suffix(".svg"), bbox_inches="tight", pad_inches=PAD_INCHES)
 
 
 def plot_privacy_utility_tradeoff(
