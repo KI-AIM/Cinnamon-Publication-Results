@@ -40,7 +40,7 @@ LABEL_TITLES = {
     "real": "Real",
     "anon": "Anonymized",
     "synth": "Synthetic",
-    "anon_synth": "Anonymized + Synthetic",
+    "anon_synth": "Anonymized+synthetic",
 }
 COLORS = {
     "real": "#333333",
@@ -132,7 +132,8 @@ def collect_metric(
 
 
 def prettify_dataset_name(dataset_name: str) -> str:
-    return re.sub(r"[_-]+", " ", dataset_name).strip().title()
+    name = re.sub(r"[_-]+", " ", dataset_name).strip()
+    return name[:1].upper() + name[1:].lower()
 
 
 def flatten_axes(axes):
@@ -355,8 +356,8 @@ def plot_privacy_utility_tradeoff(
     with json_output.open("w", encoding="utf-8") as handle:
         json.dump(json_rows, handle, indent=2)
 
-    fig.supxlabel("Privacy Score", y=0.015)
-    fig.supylabel("Combined Utility Score")
+    fig.supxlabel("Privacy score", y=0.015)
+    fig.supylabel("Overall utility score")
 
     legend_handles = [
         Line2D(
@@ -399,7 +400,7 @@ def plot_privacy_utility_heatmap(
     labels = LABELS
     columns = [
         ("Resemblance", "overall_resemblance", None),
-        ("ML-Utility", "overall_utility", None),
+        ("ML-utility", "overall_utility", None),
         ("Privacy", "privacy_score", None),
     ]
     gap_width = 0.5

@@ -22,12 +22,12 @@ DEFAULT_OUTPUT = (
 VARIANTS = ("synth", "anon_synth")
 LABELS = {
     "synth": "Synthetic",
-    "anon_synth": "Anonymized + Synthetic",
+    "anon_synth": "Anonymized+synthetic",
 }
 METRICS = {
-    "inference_average_risk": ("Attribute-inference Risk", "priv_risk"),
-    "linkage_health_risk": ("Linkage Risk", "risk_value"),
-    "singling_out_risk": ("Singling-out Risk", None),
+    "inference_average_risk": ("Attribute-inference risk", "priv_risk"),
+    "linkage_health_risk": ("Linkage risk", "risk_value"),
+    "singling_out_risk": ("Singling-out risk", None),
 }
 DEFAULT_DPI = 300
 PAD_INCHES = 0.03
@@ -41,7 +41,8 @@ def finite_number(value: Any) -> Optional[float]:
 
 
 def pretty(name: str) -> str:
-    return re.sub(r"[_-]+", " ", name).strip().title()
+    name = re.sub(r"[_-]+", " ", name).strip()
+    return name[:1].upper() + name[1:].lower()
 
 
 def load_jsons(directory: Path) -> List[Dict[str, Any]]:
