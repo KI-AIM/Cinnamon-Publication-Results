@@ -150,8 +150,9 @@ def flatten_axes(axes):
 
 def format_dataset_title(dataset_name: str, size: Optional[int]) -> str:
     base = prettify_dataset_name(dataset_name)
-    if size:
-        return f"{base} (N={size:,})"
+    if size is not None:
+        size_text = f"{size:,}" if abs(size) >= 10000 else str(size)
+        return f"{base} (n={size_text})"
     return base
 
 
