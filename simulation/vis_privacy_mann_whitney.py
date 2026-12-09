@@ -45,6 +45,15 @@ def pretty(name: str) -> str:
     return name[:1].upper() + name[1:].lower()
 
 
+def format_p_value(p_value: float) -> str:
+    if p_value < 0.001:
+        return r"$\it{P}$<.001"
+    elif p_value > 0.99:
+        return r"$\it{P}$>.99"
+    else:
+        return rf"$\it{{P}}$={p_value:.2f}".replace("=0.", "=.")
+
+
 def load_jsons(directory: Path) -> List[Dict[str, Any]]:
     documents = []
     for path in sorted(directory.glob("*.json")):
@@ -260,7 +269,7 @@ def plot_heatmap(
             )
             if variant == "anon_synth":
                 p_value = result["p_value"]
-                p_label = "p<.001" if p_value < 0.001 else f"p={p_value:.3f}"
+                p_label = format_p_value(p_value)
                 ax.text(
                     centers[column_index],
                     row_index + 0.79,
